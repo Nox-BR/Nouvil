@@ -1,158 +1,4 @@
 * {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: linear-gradient(#200016, #10001f);
-    min-height: 100vh;
-    font-family: system-ui;
-    overflow-x: hidden;
-}
-
-a {
-    text-decoration: none;
-    color: #fff;
-}
-
-/* NAVBAR */
-
-header {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 20px 5%;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-header .logo {
-    font-size: 30px;
-    text-transform: uppercase;
-}
-
-header ul {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    list-style: none;
-}
-
-header ul li {
-    margin: 0 15px;
-}
-
-header ul li a {
-    display: block;
-    padding: 6px 15px;
-    border-radius: 20px;
-    transition: 0.3s;
-}
-
-header ul li a:hover,
-header ul li a.actev {
-    background: #fff;
-    color: #200016;
-}
-
-/* HAMBURGER BUTTON */
-
-.menu-btn {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    width: 35px;
-    height: 30px;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 3px 0;
-}
-
-.menu-btn span {
-    display: block;
-    width: 100%;
-    height: 3px;
-    background: white;
-    border-radius: 5px;
-    transition: 0.3s;
-}
-
-/* MAIN SECTION */
-
-.main {
-    position: relative;
-    height: 100vh;
-    min-height: 500px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-}
-
-.main::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    height: 100px;
-    width: 100%;
-    background: linear-gradient(to top, #200016, transparent);
-    z-index: 5;
-    pointer-events: none;
-}
-
-.main img {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-#moon {
-    mix-blend-mode: screen;
-    transform: translateY(80px);
-}
-
-.nouvil {
-    color: #fff;
-    font-size: 25px;
-    text-transform: uppercase;
-    transform: translateY(-140px);
-    z-index: 2;
-}
-
-/* CONTENT */
-
-.content {
-    color: #fff;
-    padding: 30px 5%;
-    line-height: 1.8;
-}
-
-.content h2 {
-    margin: 20px 0;
-    font-size: clamp(22px, 3vw, 30px);
-}
-
-.content p {
-    margin: 20px 0;
-    font-size: clamp(14px, 1.5vw, 17px);
-}
-
-/* MOBILE RESPONSIVE */
-
-@media screen and (max-width: 768px) {
-    
-    header {
-        padding: 15px 20px;
-        margin: 0;
-        width: 100%;
-* {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
@@ -225,6 +71,7 @@ height: 30px;
 flex-direction: column;
 justify-content: space-between;
 padding: 3px 0;
+z-index: 110;
 }
 
 .menu-btn span {
@@ -233,7 +80,21 @@ width: 100%;
 height: 3px;
 background: white;
 border-radius: 5px;
-transition: 0.3s;
+transition: 0.3s ease;
+}
+
+/* HAMBURGER TO X */
+
+.menu-btn.active span:nth-child(1) {
+transform: translateY(10px) rotate(45deg);
+}
+
+.menu-btn.active span:nth-child(2) {
+opacity: 0;
+}
+
+.menu-btn.active span:nth-child(3) {
+transform: translateY(-10px) rotate(-45deg);
 }
 
 /* MAIN SECTION */
@@ -312,13 +173,13 @@ header .logo {
     font-size: 27px;
 }
 
-/* Show hamburger */
+/* SHOW HAMBURGER */
 
 .menu-btn {
     display: flex;
 }
 
-/* Hide menu by default */
+/* HIDE MENU BY DEFAULT */
 
 header ul {
     position: absolute;
@@ -341,7 +202,7 @@ header ul {
     transition: 0.3s;
 }
 
-/* Show menu when active */
+/* SHOW MENU */
 
 header ul.active {
     opacity: 1;

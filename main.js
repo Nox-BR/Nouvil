@@ -59,6 +59,8 @@ menuBtn.addEventListener('click', function () {
 
 navMenu.classList.toggle('active');
 
+menuBtn.classList.toggle('active');
+
 let isOpen = navMenu.classList.contains('active');
 
 menuBtn.setAttribute('aria-expanded', isOpen);
@@ -74,6 +76,7 @@ navLinks.forEach(function (link) {
 link.addEventListener('click', function () {
 
     navMenu.classList.remove('active');
+    menuBtn.classList.remove('active');
 
     menuBtn.setAttribute('aria-expanded', 'false');
 
@@ -85,10 +88,13 @@ link.addEventListener('click', function () {
 
 document.addEventListener('click', function (event) {
 
-if (!menuBtn.contains(event.target) &&
-    !navMenu.contains(event.target)) {
+if (
+    !menuBtn.contains(event.target) &&
+    !navMenu.contains(event.target)
+) {
 
     navMenu.classList.remove('active');
+    menuBtn.classList.remove('active');
 
     menuBtn.setAttribute('aria-expanded', 'false');
 
